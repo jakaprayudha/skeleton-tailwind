@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realistic Dashboard Skeleton</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .skeleton { position: relative; overflow: hidden; }
+    .skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+      animation: shimmer 1.3s infinite;
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100">
+
+  <div class="max-w-7xl mx-auto py-10 px-6">
+
+    <h1 class="text-4xl font-bold mb-8">Dashboard</h1>
+
+    <!-- ====================== -->
+    <!--  SKELETON DASHBOARD    -->
+    <!-- ====================== -->
+    <div id="skeletonWrapper">
+
+      <!-- METRICS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10" id="skeletonMetrics"></div>
+
+      <!-- CHART -->
+      <div class="bg-white p-6 rounded-lg shadow mb-10">
+        <div class="h-72 w-full bg-gray-300 rounded skeleton"></div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="bg-white p-6 rounded-lg shadow">
+        <div class="h-5 w-1/4 bg-gray-300 rounded mb-5 skeleton"></div>
+        <div id="skeletonTableRows"></div>
+      </div>
+
+    </div>
+
+    <!-- ====================== -->
+    <!--       REAL CONTENT     -->
+    <!-- ====================== -->
+    <div id="realContent" class="hidden">
+
+      <!-- METRIC CARDS -->
+      <div id="metricCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10"></div>
+
+      <!-- CHART -->
+      <div class="bg-white p-6 rounded-lg shadow mb-10">
+        <h2 class="text-xl font-semibold mb-3">Sales Chart</h2>
+        <p class="text-gray-600">Chart placeholder (bisa pakai Chart.js)</p>
+      </div>
+
+      <!-- TABLE DATA -->
+      <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-xl font-semibold mb-3">Recent Transactions</h2>
+
+        <table class="w-full">
+          <thead>
+            <tr class="bg-blue-600 text-white">
+              <th class="p-3 text-left">Item</th>
+              <th class="p-3 text-left">Qty</th>
+              <th class="p-3 text-left">Price</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTable"></tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Skeleton + Data</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+   <!-- SKELETON LOADER -->
+   <div id="skeleton" class="mx-auto w-full max-w-sm rounded-md border border-blue-300 p-4">
+      <div class="flex animate-pulse space-x-4">
+         <div class="size-10 rounded-full bg-gray-300"></div>
+         <div class="flex-1 space-y-6 py-1">
+            <div class="h-2 rounded bg-gray-300"></div>
+            <div class="space-y-3">
+               <div class="grid grid-cols-3 gap-4">
+                  <div class="col-span-2 h-2 rounded bg-gray-300"></div>
+                  <div class="col-span-1 h-2 rounded bg-gray-300"></div>
+               </div>
+               <div class="h-2 rounded bg-gray-300"></div>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- REAL DATA -->
+   <div id="data" class="mx-auto hidden w-full max-w-sm rounded-md border border-gray-300 p-4 bg-white">
+      <div class="flex space-x-4">
+         <img src="https://i.pravatar.cc/100?img=13" class="size-10 rounded-full" alt="avatar">
+
+         <div>
+            <h2 class="font-semibold text-lg">Joko Santoso</h2>
+            <p class="text-gray-600 text-sm">Software Engineer</p>
+
+            <div class="mt-2 text-sm">
+               <p><b>Email:</b> joko@example.com</p>
+               <p><b>Location:</b> Jakarta</p>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <script>
+      // Simulasi loading 2 detik
+      setTimeout(() => {
+         document.getElementById("skeleton").classList.add("hidden");
+         document.getElementById("data").classList.remove("hidden");
+      }, 2000);
+   </script>
+
+</body>
+</html>
